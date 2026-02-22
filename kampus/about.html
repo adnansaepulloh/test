@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Kampus | Portal Informasi Kampus Kita</title>
+    <link rel="stylesheet" href="style.css">
+     <button class="dark-toggle" id="darkBtn">🌙 Dark Mode</button>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>Portal Informasi Kampus Kita</h1>
+        </div>
+    </header>
+
+    <!-- Navigasi -->
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" class="active">Profil Kampus</a></li>
+            <li><a href="contact.html">Kontak Kami</a></li>
+        </ul>
+    </nav>
+
+    <section class="banner">
+    <img src="unbaja.jpg" alt="Banner Kampus">
+  </section>
+
+    <!-- Konten Utama -->
+    <main>
+        <div class="container">
+            <section class="profil">
+                <h2>Tentang Kampus</h2>
+                <p>
+                    Kampus Kita merupakan institusi pendidikan tinggi yang berkomitmen untuk mencetak
+                    lulusan unggul, berkarakter, dan siap bersaing di dunia kerja. Dengan dukungan
+                    tenaga pendidik profesional serta fasilitas modern, kami berupaya menciptakan
+                    lingkungan belajar yang nyaman dan inspiratif bagi seluruh mahasiswa.
+                </p>
+            </section>
+
+            <section class="data-fakultas">
+                <h3>Data Fakultas dan Program Studi</h3>
+                <table class="zebra">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Fakultas</th>
+                            <th>Jumlah Program Studi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Teknik</td>
+                            <td>5</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Ekonomi</td>
+                            <td>3</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Hukum</td>
+                            <td>2</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Portal Informasi Kampus Kita. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // DARK MODE TOGGLE
+        const toggleBtn = document.getElementById('darkBtn');
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            toggleBtn.textContent = document.body.classList.contains('dark') ? '☀️ Light Mode' : '🌙 Dark Mode';
+        });
+
+        // ANIMASI SCROLL (Fade-in)
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.2 });
+
+        fadeElements.forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

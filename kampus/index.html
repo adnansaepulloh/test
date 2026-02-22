@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Informasi Kampus Kita</title>
+  <link rel="stylesheet" href="style.css">
+  <button class="dark-toggle" id="darkBtn">🌙 Dark Mode</button>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <h1>Portal Informasi Kampus Kita</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="about.html">Profil Kampus</a></li>
+          <li><a href="#">Berita</a></li>
+          <li><a href="contact.html">Kontak Kami</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="banner">
+    <img src="unbaja.jpg" alt="Banner Kampus">
+  </section>
+
+  <section class="info">
+    <!-- Berita Terbaru -->
+    <div class="box">
+      <h2>📰 Berita Terbaru</h2>
+      <img src="berita.jpeg" alt="Berita" class="thumb">
+      <h3>Kampus Kita Resmi Membuka Program Magang 2025</h3>
+      <p>Kampus Kita bekerjasama dengan berbagai perusahaan teknologi membuka peluang magang untuk mahasiswa semester akhir. Pendaftaran dibuka hingga 15 November 2025.</p>
+      <a href="#">Baca Selengkapnya</a>
+    </div>
+
+    <!-- Kegiatan Mahasiswa -->
+    <div class="box">
+      <h2>🎓 Kegiatan Mahasiswa</h2>
+      <img src="kegiatan.jpeg" alt="Kegiatan" class="thumb">
+      <h3>Festival Seni & Kreativitas 2025</h3>
+      <p>UKM Seni mengadakan Festival tahunan dengan lomba musik, tari, dan fotografi antar fakultas. Acara akan dilaksanakan di Aula Utama Kampus pada 10–12 Desember 2025.</p>
+      <a href="#">Lihat Jadwal</a>
+    </div>
+
+    <!-- Pengumuman Akademik -->
+    <div class="box">
+      <h2>📢 Pengumuman Akademik</h2>
+      <img src="pengumuman.jpeg" alt="Pengumuman" class="thumb">
+      <h3>Perpanjangan Batas Pembayaran Uang Kuliah</h3>
+      <p>Pihak akademik memberikan perpanjangan waktu pembayaran UKT semester ganjil hingga tanggal 30 Oktober 2025. Diharapkan seluruh mahasiswa segera menyelesaikan administrasi.</p>
+      <a href="#">Lihat Detail</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Portal Kampus Kita | Semua Hak Dilindungi</p>
+  </footer>
+
+  <script>
+        // DARK MODE TOGGLE
+        const toggleBtn = document.getElementById('darkBtn');
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            toggleBtn.textContent = document.body.classList.contains('dark') ? '☀️ Light Mode' : '🌙 Dark Mode';
+        });
+
+        // ANIMASI SCROLL (Fade-in)
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.2 });
+
+        fadeElements.forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
